@@ -1,0 +1,31 @@
+### Overview
+
+Build a backend API that handles chunked audio uploads from browsers and mobile devices.
+
+Stack: TypeScript Express
+Storage: In-memory
+
+### Required endpoints
+
+1. `POST /start` → create a new upload session, return an `uploadId`
+    - Request  { fileName, fileType (mp3 or wav), fileSize (bytes), chunkCount }
+    - Response { uploadId }
+2. `POST /part` → upload one chunk (you decide the request format)
+    - Request { uploadId, chunk (bytes), chunkNumber }
+    - Response { uploadId, chunkNumber, status }
+3. 'GET /status/<uploadId>'
+    - Response { uploadId, chunkCount, chunkNumber (each of them in their current status Uploaded / Pending) }
+3. `POST /complete` → finalize the upload and produce the final file
+    - Request { uploadId }
+    - Response { uploadId, finalFileSize (bytes) }
+    if all the upload is not complete, then /complete should throw an error.
+
+
+### Core requirements
+
+- Chunks may arrive out of order
+- The same chunk number may be sent multiple times (retries)
+- `/complete` may be called before all chunks have arrived
+- The final file must not contain corruption  or duplicate data
+
+---

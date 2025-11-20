@@ -1,0 +1,62 @@
+# Liva AI Coding Assignment
+
+**Time limit:** Maximum ~~1 hour of work~~   **2 hours of work**
+
+- this includes reading docs, thinking, coding, speaking, writing
+
+**Deadline:** Friday, November 21 at 11:59 PM PT
+
+---
+
+### Overview
+
+Build a backend API that handles chunked audio uploads from browsers and mobile devices.
+
+Stack: TypeScript (Express or Next.js API routes) or Go (net/http)
+Storage: In-memory
+
+---
+
+### Required endpoints
+
+1. `POST /start` → create a new upload session, return an `uploadId`
+2. `POST /part` → upload one chunk (you decide the request format)
+3. `POST /complete` → finalize the upload and produce the final file
+
+---
+
+### Core requirements
+
+- Chunks may arrive out of order
+- The same chunk number may be sent multiple times (retries)
+- `/complete` may be called before all chunks have arrived
+- The final file must not contain corruption  or duplicate data
+
+---
+
+### Submission rules
+
+- Screen record your entire screen + voice for the full session (max ~2 hours).
+- Please don’t work on this assessment outside of this recorded time.
+- You do not have to talk when you’re not coding (e.g. just reading docs)
+- Start a timer at the beginning
+- Narrate your thinking as you work - talk through design decisions, tradeoffs, prioritization
+- Using AI tools is allowed, but you must explain why you kept/changed the AI generated code
+- We care more about reasoning than perfect implementation
+
+---
+
+### Delivery
+
+Send:
+
+- GitHub repo **or** ZIP file
+- With your full recording included
+
+Local server only no deployment required.
+
+Good luck!
+
+curl -X POST http://localhost:3000/complete -H "Content-Type: application/json" -d "{\"uploadId\": \"65885c82-b0c0-4330-b001-e36c54529072\"}"
+
+
